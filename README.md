@@ -1,4 +1,8 @@
 # ☁️ Day 1: GCP Setup & Instant Static Hosting (Always Free Tier)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
+![GNU Bash](https://img.shields.io/badge/GNU_Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
+![Free Tier](https://img.shields.io/badge/GCP_Tier-Always_Free-0F9D58?style=for-the-badge)
 
 A lightweight, practical log of getting started with Google Cloud Platform (GCP), setting up cost guardrails, and deploying a live static webpage using **Cloud Shell** and **Cloud Storage**.
 
