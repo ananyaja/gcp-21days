@@ -1,46 +1,43 @@
-# GCP 21 Days
-
+# GCP Day 2 — Segregated GCS Buckets for Python, SQL, and HTML
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
 ![GNU Bash](https://img.shields.io/badge/GNU_Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
 ![Free Tier](https://img.shields.io/badge/GCP_Tier-Always_Free-0F9D58?style=for-the-badge)
 
-Simple, small, hands-on daily notes for learning Google Cloud Platform (GCP) from scratch—starting with free-tier static website hosting via Cloud Shell.
+**Project:** `834815421407`
+**Date:** November 28, 2026
+**Environment:** Google Cloud Shell (`us-central1` Always Free storage posture)
 
----
+## Bucket Architecture & Access Posture
 
-## Day 1: Free-Tier Static Hosting on Cloud Storage
+| Bucket | Role | Access / Metadata | Stored Artifacts |
+| :--- | :--- | :--- | :--- |
+| `gs://ananyaja-834815421407-python` | Python scripts & automation | Uniform bucket-level access; public access prevention enforced | `hello.py`, `run_sqlite_query.py`, `build_html_summary.py` |
+| `gs://ananyaja-834815421407-sql` | Raw inputs, SQL & aggregated CSVs | Uniform bucket-level access; public access prevention enforced | `check.sql`, `metrics.csv`, `summary_metrics.csv` |
+| `gs://ananyaja-834815421407-html` | Rendered HTML outputs & web pages | Separate web layer (`text/html; charset=utf-8` on rendered HTML) | `index.html`, `summary.html` |
 
-### Goal
-Set up a GCP project safely and host a live `index.html` page on Cloud Storage at ₹0 cost.
+## End-to-End Pipeline Flow
 
-### Free-Tier & Billing Guardrails
-* **Billing Alert:** Created a ₹100 monthly email alert (`50%`, `90%`, `100%`) under **Billing → Budgets & alerts** so there are no surprise charges.
-* **Always Free Region:** Used `us-central1` (eligible US regions: `us-central1`, `us-west1`, `us-east1`) with **Standard** storage class (5 GB Always Free cap).
+1. **Ingest & Query (`run_sqlite_query.py`):**
+   - Downloads `metrics.csv` from `gs://ananyaja-834815421407-sql/metrics.csv` using `google-cloud-storage`.
+   - Loads records into an in-memory SQLite database (`layer_metrics`) and runs a `GROUP BY layer` aggregation with `COUNT(*)` and `ROUND(AVG(score), 2)`.
+   - Writes `summary_metrics.csv` locally and uploads it back to `gs://ananyaja-834815421407-sql/summary_metrics.csv`.
+   - Stored in `gs://ananyaja-834815421407-python/run_sqlite_query.py`.
 
-### Commands Used (Cloud Shell)
+2. **Render HTML Summary (`build_html_summary.py`):**
+   - Downloads `summary_metrics.csv` from `gs://ananyaja-834815421407-sql/summary_metrics.csv`.
+   - Escapes table cells with `html.escape(...)` and builds `summary.html`.
+   - Uploads `summary.html` with `content_type="text/html; charset=utf-8"` to `gs://ananyaja-834815421407-html/summary.html`.
+   - Stored in `gs://ananyaja-834815421407-python/build_html_summary.py`.
+
+## Verification Commands
 
 ```bash
-# 1. Verify active account and project
-gcloud auth list
-gcloud config list
+gcloud storage ls \
+  gs://ananyaja-834815421407-python/ \
+  gs://ananyaja-834815421407-sql/ \
+  gs://ananyaja-834815421407-html/
 
-# 2. Create a public-ready Always Free bucket
-gcloud storage buckets create gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --location=us-central1 \
-  --default-storage-class=STANDARD \
-  --uniform-bucket-level-access
-
-# 3. Allow public read access for website visitors
-gcloud storage buckets add-iam-policy-binding gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --member=allUsers \
-  --role=roles/storage.objectViewer
-
-# 4. Set default index and 404 pages
-gcloud storage buckets update gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --web-main-page-suffix=index.html \
-  --web-error-page=404.html
-
-# 5. Create and upload a test page
-echo "<h1>Day 1 GCP Static Hosting Live</h1>" > index.html
-gcloud storage cp index.html gs://<YOUR_UNIQUE_BUCKET_NAME>/
+python3 run_sqlite_query.py
+python3 build_html_summary.py
+```
