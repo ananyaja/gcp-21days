@@ -71,3 +71,7 @@ https://storage.googleapis.com/<YOUR_UNIQUE_BUCKET_NAME>/index.html
 * **Zero-wait deployment:** Uploading via `gcloud storage cp` makes static files live immediately with no server setup.
 * **Console + CLI parity:** Everything created in Cloud Shell appears immediately under **Cloud Storage → Buckets** in the GCP Console.
 * **Keep it simple:** Text-first Markdown notes without heavy screenshots stay fast to write, easy to search, and effortless to reuse.
+
+## Day 3 — Explicit Validation, Quarantine & Multi-Bucket Pipeline
+- **`validate_batch.py`**: Validates required columns, non-null fields, and numeric bounds via `argparse` CLI flags, routing invalid rows to `rejected_rows` with explicit `rejection_reason` tags.
+- **`run_day3_pipeline.sh`**: Orchestrates validation, SQLite SQL aggregation, HTML summary report generation, and partitioned uploads (`batch_date=YYYY-MM-DD`) across dedicated Python, SQL, and HTML Cloud Storage buckets.

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Day 3 temporary batch artifacts
+data/
+*.sqlite
+__pycache__/
