@@ -77,7 +77,8 @@ fi
 mkdir -p "data/staged" "data/quarantine" "data/summary" "data/html"
 
 echo "=== Stage 1: Explicit Validation ==="
-python3 validate_batch.py \
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python3 "${SCRIPT_DIR}/validate_batch.py" \
   --input-csv "$RAW_CSV" \
   --valid-out "$VALID_CSV" \
   --rejected-out "$REJECTED_CSV"
