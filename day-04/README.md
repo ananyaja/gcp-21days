@@ -21,9 +21,9 @@
 
 | Purpose | GCS Bucket |
 | :--- | :--- |
-| Python scripts & pipelines | `gs://ananyaja-834815421407-python` |
-| SQL & SQLite artifacts | `gs://ananyaja-834815421407-sql` |
-| Static HTML & web demos | `gs://ananyaja-834815421407-html` |
+| Python scripts & pipelines | `gs://<username>-<project_id>-python` |
+| SQL & SQLite artifacts | `gs://<username>-<project_id>-sql` |
+| Static HTML & web demos | `gs://<username>-<project_id>-html` |
 
 ---
 
@@ -34,11 +34,11 @@ Tag objects with custom key-value pairs (such as author, stage, or sprint day) w
 
 ```bash
 # Attach custom metadata to an existing object
-gcloud storage objects update gs://ananyaja-834815421407-python/script.py \
-  --custom-metadata="sprint_day=day04,env=dev,owner=ananyaja"
+gcloud storage objects update gs://<username>-<project_id>-python/script.py \
+  --custom-metadata="sprint_day=day04,env=dev,owner=<username>"
 
 # Verify object metadata
-gcloud storage objects describe gs://ananyaja-834815421407-python/script.py \
+gcloud storage objects describe gs://<username>-<project_id>-python/script.py \
   --format="yaml(name,contentType,metadata)"
 ```
 ### 2. Synchronize Local Files with `gcloud storage rsync`
@@ -47,11 +47,11 @@ Sync only new or modified files instead of copying everything manually:
 ```Bash
 
 # Dry run first to preview changes safely
-gcloud storage rsync ./local-python gs://ananyaja-834815421407-python \
+gcloud storage rsync ./local-python gs://<username>-<project_id>-python \
   --recursive --dry-run
 
 # Execute sync
-gcloud storage rsync ./local-python gs://ananyaja-834815421407-python \
+gcloud storage rsync ./local-python gs://<username>-<project_id>-python \
   --recursive
 ```
 
@@ -60,13 +60,13 @@ Simulate an accidental deletion and restore the object from its soft-deleted sta
 
 ```Bash
 # 1. Delete an object
-gcloud storage rm gs://ananyaja-834815421407-python/script.py
+gcloud storage rm gs://<username>-<project_id>-python/script.py
 
 # 2. List soft-deleted objects to find the generation number
-gcloud storage ls --soft-deleted gs://ananyaja-834815421407-python/
+gcloud storage ls --soft-deleted gs://<username>-<project_id>-python/
 
 # 3. Restore using the exact generation ID (replace <GENERATION>)
-gcloud storage restore gs://ananyaja-834815421407-python/script.py#<GENERATION>
+gcloud storage restore gs://<username>-<project_id>-python/script.py#<GENERATION>
 ```
 ## ✅ Verification Checklist
 * [x] Custom metadata applied and verified via gcloud storage objects describe
@@ -84,5 +84,4 @@ gcloud storage restore gs://ananyaja-834815421407-python/script.py#<GENERATION>
 
 * **Soft Delete is a safety net, not a backup strategy:** It protects against short-term accidental deletions within the retention window (default 7 days).
 
-
-
+Formatted and reviewed with assistance from Gemini.

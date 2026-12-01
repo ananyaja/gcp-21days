@@ -22,9 +22,9 @@
 
 | Purpose | GCS Bucket |
 | :--- | :--- |
-| Python scripts & pipelines | `gs://ananyaja-834815421407-python` |
-| SQL & SQLite artifacts | `gs://ananyaja-834815421407-sql` |
-| Static HTML & web demos | `gs://ananyaja-834815421407-html` |
+| Python scripts & pipelines | `gs://<username>-<project_id>-python` |
+| SQL & SQLite artifacts | `gs://<username>-<project_id>-sql` |
+| Static HTML & web demos | `gs://<username>-<project_id>-html` |
 
 ---
 
@@ -41,34 +41,33 @@ gcloud projects get-iam-policy $(gcloud config get-value project) \
 
 # Check bucket-level IAM policies
 for bucket in \
-  gs://ananyaja-834815421407-python \
-  gs://ananyaja-834815421407-sql \
-  gs://ananyaja-834815421407-html
+  gs://<username>-<project_id>-python \
+  gs://<username>-<project_id>-sql \
+  gs://<username>-<project_id>-html
 do
   gcloud storage buckets get-iam-policy "$bucket"
 done
 ```
 
-### 2. Batch Bucket Audit Script (batch_bucket_audit.sh)
+### 2. Batch Bucket Audit Script (`batch_bucket_audit.sh`)
 Make the script executable and run it against your active project:
 
-```Bash
+```bash
 chmod +x ~/gcp-21days/day-05/batch_bucket_audit.sh
 ~/gcp-21days/day-05/batch_bucket_audit.sh
 ```
 ## ✅ Verification Checklist
 * [x] Verified project-level IAM bindings and Google-managed service agents
 
-* [x] Confirmed no public access bindings (allUsers) exist on GCS buckets
+* [x] Confirmed no public access bindings (`allUsers`) exist on GCS buckets
 
-* [x] Scanned local repository for stray .json, .pem, or .env* secret files
+* [x] Scanned local repository for stray `.json`, `.pem`, or `.env*` secret files
 
-* [ ] Executed batch_bucket_audit.sh and verified exit/error handling
+* [ ] Executed `batch_bucket_audit.sh` and verified exit/error handling
 
 ## 💡 Key Takeaways
-* **Defensive Shell Scripting:** Using set -euo pipefail stops scripts immediately on errors, unset variables, or failed pipes instead of silently continuing.
+* **Defensive Shell Scripting:** Using `set -euo pipefail` stops scripts immediately on errors, unset variables, or failed pipes instead of silently continuing.
 
 * **Audit Before Automating:** Confirming IAM permissions and checking for stray local credentials keeps automation scripts safe before scaling up to batch uploads or BigQuery loads.
 
-
-
+Formatted and reviewed with assistance from Gemini.
