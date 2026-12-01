@@ -69,13 +69,13 @@ gcloud storage ls --soft-deleted gs://ananyaja-834815421407-python/
 gcloud storage restore gs://ananyaja-834815421407-python/script.py#<GENERATION>
 ```
 ## ✅ Verification Checklist
-[x] Custom metadata applied and verified via gcloud storage objects describe
+* [x] Custom metadata applied and verified via gcloud storage objects describe
 
-[x] gcloud storage rsync --dry-run reviewed before executing live sync
+* [x] gcloud storage rsync --dry-run reviewed before executing live sync
 
-[x] Soft-deleted object located with --soft-deleted and successfully restored
+* [x] Soft-deleted object located with --soft-deleted and successfully restored
 
-[x] No credentials, keys, or sensitive data stored in the repository
+* [x] No credentials, keys, or sensitive data stored in the repository
 
 ## 💡 Key Takeaways
 * **Metadata is cheap documentation:** Custom metadata helps track lineage, versions, and ownership directly on cloud objects.
