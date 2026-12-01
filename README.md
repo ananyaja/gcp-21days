@@ -1,77 +1,91 @@
-# ☁️ Day 1: GCP Setup & Instant Static Hosting (Always Free Tier)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-![GNU Bash](https://img.shields.io/badge/GNU_Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
-![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)
-![Free Tier](https://img.shields.io/badge/GCP_Tier-Always_Free-0F9D58?style=for-the-badge)
+# Day 04: Object Metadata, `rsync` Synchronization & Soft-Delete Recovery
 
-A lightweight, practical log of getting started with Google Cloud Platform (GCP), setting up cost guardrails, and deploying a live static webpage using **Cloud Shell** and **Cloud Storage**.
+![GCP](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
+![Cloud Storage](https://img.shields.io/badge/Cloud_Storage-GCS-34A853?style=for-the-badge&logo=google-cloud&logoColor=white)
+![Cloud Shell](https://img.shields.io/badge/Cloud_Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+![Sprint](https://img.shields.io/badge/Sprint-Day_04_of_21_(Merged_4%2B5)-blue?style=for-the-badge)
 
----
-
-## 🎯 Goal
-Verify the active GCP project and IAM permissions, configure a monthly billing alert, and host a live `index.html` webpage using `gcloud` CLI commands inside the Always Free tier.
+> **Focus:** Managing object-level metadata, synchronizing local workspaces with Google Cloud Storage (GCS) using `gcloud storage rsync`, and recovering accidentally deleted objects via Soft Delete.
 
 ---
 
-## 🛡️ Guardrails & Free-Tier Rules
-* **Active Project Check:** Always confirm the active `PROJECT_ID` in both the Console top bar and Cloud Shell prompt before running commands.
-* **IAM Principle:** Understand `Principal + Role + Resource` and avoid assigning broad `Owner` roles to service accounts.
-* **Billing Safety:** Set an email budget alert early (`Alerts only` covers all services, unlike `Spend cap enforcement` which covers only limited services).
-* **Always Free Storage Rules:**
-  * Storage class must be **Standard** (Nearline, Coldline, and Archive are not Always Free).
-  * Location type must be a single **Region** in `us-central1`, `us-west1`, or `us-east1` (avoid Multi-region or Dual-region).
+## 🎯 Learning Objectives
+- Attach, inspect, and update **custom metadata** on GCS objects for auditability and pipeline tagging.
+- Synchronize local project directories with segregated GCS buckets (`python`, `sql`, `html`) using **`gcloud storage rsync`**.
+- Understand how **Soft Delete** protects objects from accidental deletion and practice restoring deleted files.
 
 ---
 
-## 🛠️ Step-by-Step Commands (Cloud Shell)
+## 🏗️ Bucket Architecture Used
 
-### 1. Verify Active Account & Project
-```bash
-gcloud auth list
-gcloud config list
-```
-
-### 2. Create an Always Free Cloud Storage Bucket
-Replace `<YOUR_UNIQUE_BUCKET_NAME>` with a globally unique lowercase name:
-```bash
-gcloud storage buckets create gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --location=us-central1 \
-  --default-storage-class=STANDARD \
-  --uniform-bucket-level-access
-```
-
-### 3. Allow Public Read Access for Static Files
-```bash
-gcloud storage buckets add-iam-policy-binding gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --member=allUsers \
-  --role=roles/storage.objectViewer
-```
-
-### 4. Configure Default Index & Error Pages
-```bash
-gcloud storage buckets update gs://<YOUR_UNIQUE_BUCKET_NAME> \
-  --web-main-page-suffix=index.html \
-  --web-error-page=404.html
-```
-
-### 5. Deploy & Test a Live Webpage
-```bash
-echo "<h1>Day 1 GCP Static Hosting Live</h1>" > index.html
-gcloud storage cp index.html gs://<YOUR_UNIQUE_BUCKET_NAME>/
-```
-
-Open in browser:
-```text
-https://storage.googleapis.com/<YOUR_UNIQUE_BUCKET_NAME>/index.html
-```
+| Purpose | GCS Bucket |
+| :--- | :--- |
+| Python scripts & pipelines | `gs://ananyaja-834815421407-python` |
+| SQL & SQLite artifacts | `gs://ananyaja-834815421407-sql` |
+| Static HTML & web demos | `gs://ananyaja-834815421407-html` |
 
 ---
 
-## 💡 Day 1 Takeaways
-* **Zero-wait deployment:** Uploading via `gcloud storage cp` makes static files live immediately with no server setup.
-* **Console + CLI parity:** Everything created in Cloud Shell appears immediately under **Cloud Storage → Buckets** in the GCP Console.
-* **Keep it simple:** Text-first Markdown notes without heavy screenshots stay fast to write, easy to search, and effortless to reuse.
+## 🛠️ Hands-On Commands
 
-## Day 3 — Explicit Validation, Quarantine & Multi-Bucket Pipeline
-- **`validate_batch.py`**: Validates required columns, non-null fields, and numeric bounds via `argparse` CLI flags, routing invalid rows to `rejected_rows` with explicit `rejection_reason` tags.
-- **`run_day3_pipeline.sh`**: Orchestrates validation, SQLite SQL aggregation, HTML summary report generation, and partitioned uploads (`batch_date=YYYY-MM-DD`) across dedicated Python, SQL, and HTML Cloud Storage buckets.
+### 1. Set & Inspect Custom Object Metadata
+Tag objects with custom key-value pairs (such as author, stage, or sprint day) without re-uploading the file:
+
+```bash
+# Attach custom metadata to an existing object
+gcloud storage objects update gs://ananyaja-834815421407-python/script.py \
+  --custom-metadata="sprint_day=day04,env=dev,owner=ananyaja"
+
+# Verify object metadata
+gcloud storage objects describe gs://ananyaja-834815421407-python/script.py \
+  --format="yaml(name,contentType,metadata)"
+```
+###2. Synchronize Local Files with `gcloud storage rsync`
+Sync only new or modified files instead of copying everything manually:
+
+```Bash
+
+# Dry run first to preview changes safely
+gcloud storage rsync ./local-python gs://ananyaja-834815421407-python \
+  --recursive --dry-run
+
+# Execute sync
+gcloud storage rsync ./local-python gs://ananyaja-834815421407-python \
+  --recursive
+```
+
+###3. Test Deletion & Soft-Delete Recovery
+Simulate an accidental deletion and restore the object from its soft-deleted state:
+
+```Bash
+# 1. Delete an object
+gcloud storage rm gs://ananyaja-834815421407-python/script.py
+
+# 2. List soft-deleted objects to find the generation number
+gcloud storage ls --soft-deleted gs://ananyaja-834815421407-python/
+
+# 3. Restore using the exact generation ID (replace <GENERATION>)
+gcloud storage restore gs://ananyaja-834815421407-python/script.py#<GENERATION>
+```
+##✅ Verification Checklist
+[x] Custom metadata applied and verified via gcloud storage objects describe
+
+[x] gcloud storage rsync --dry-run reviewed before executing live sync
+
+[x] Soft-deleted object located with --soft-deleted and successfully restored
+
+[x] No credentials, keys, or sensitive data stored in the repository
+
+##💡 Key Takeaways
+Metadata is cheap documentation: Custom metadata helps track lineage, versions, and ownership directly on cloud objects.
+
+Always --dry-run before rsync: Especially when using --delete-unmatched-destination-objects, a dry run prevents accidental wipes.
+
+Soft Delete is a safety net, not a backup strategy: It protects against short-term accidental deletions within the retention window (default 7 days).
+
+##🧭 Navigation
+Previous: [suspicious link removed]
+
+Next: [suspicious link removed]
+
