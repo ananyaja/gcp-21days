@@ -57,13 +57,13 @@ chmod +x ~/gcp-21days/day-05/batch_bucket_audit.sh
 ~/gcp-21days/day-05/batch_bucket_audit.sh
 ```
 ##✅ Verification Checklist
-[x] Verified project-level IAM bindings and Google-managed service agents
+* [x] Verified project-level IAM bindings and Google-managed service agents
 
-[x] Confirmed no public access bindings (allUsers) exist on GCS buckets
+* [x] Confirmed no public access bindings (allUsers) exist on GCS buckets
 
-[x] Scanned local repository for stray .json, .pem, or .env* secret files
+* [x] Scanned local repository for stray .json, .pem, or .env* secret files
 
-[ ] Executed batch_bucket_audit.sh and verified exit/error handling
+* [ ] Executed batch_bucket_audit.sh and verified exit/error handling
 
 ## 💡 Key Takeaways
 * **Defensive Shell Scripting:** Using set -euo pipefail stops scripts immediately on errors, unset variables, or failed pipes instead of silently continuing.
