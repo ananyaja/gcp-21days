@@ -56,7 +56,7 @@ Make the script executable and run it against your active project:
 chmod +x ~/gcp-21days/day-05/batch_bucket_audit.sh
 ~/gcp-21days/day-05/batch_bucket_audit.sh
 ```
-##✅ Verification Checklist
+## ✅ Verification Checklist
 * [x] Verified project-level IAM bindings and Google-managed service agents
 
 * [x] Confirmed no public access bindings (allUsers) exist on GCS buckets
