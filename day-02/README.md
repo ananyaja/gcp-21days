@@ -36,3 +36,15 @@
 gcloud storage ls gs://ananyaja-834815421407-python/ gs://ananyaja-834815421407-sql/ gs://ananyaja-834815421407-html/
 python3 run_sqlite_query.py
 python3 build_html_summary.py
+
+---
+
+## ✅ Verification Checklist
+- [x] Inspected and ran SQLite query logic (`run_sqlite_query.py`)
+- [x] Generated HTML summary output (`build_html_summary.py`)
+- [x] Verified artifacts and bucket uploads cleanly
+- [x] No credentials, keys, or sensitive data stored in the repository
+
+## 💡 Key Takeaways
+- **Structured Local Data First:** Running clean SQLite queries and HTML summary scripts locally makes cloud staging and verification predictable.
+- **Keep Scripts & Outputs Traceable:** Pairing query scripts with summary generators establishes a clear path from local data to cloud storage.

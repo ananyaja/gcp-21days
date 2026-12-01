@@ -53,3 +53,15 @@ python3 day3/validate_batch.py \
   --input-csv data/raw/orders_2026-11-29.csv \
   --valid-out data/staged/valid_orders_2026-11-29.csv \
   --rejected-out data/quarantine/rejected_rows_2026-11-29.csv
+
+---
+
+## ✅ Verification Checklist
+- [x] Validated batch inputs/outputs (`validate_batch.py`)
+- [x] Executed pipeline workflow (`run_day3_pipeline.sh`)
+- [x] Verified static/web or artifact outputs cleanly
+- [x] No credentials, keys, or sensitive data stored in the repository
+
+## 💡 Key Takeaways
+- **Validate Before Running Pipelines:** Checking batch data with a validation script catches bad inputs before pipeline steps run.
+- **Automate Repeatable Steps:** Wrapping multi-step CLI/script runs into a shell script saves time and reduces manual typos.
