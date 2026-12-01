@@ -20,6 +20,31 @@
 
 ---
 
+## 📁 Repository Structure
+
+```text
+gcp-21days/
+├── LICENSE
+├── README.md
+├── day-01/
+│   └── README.md
+├── day-02/
+│   ├── README.md
+│   ├── build_html_summary.py
+│   └── run_sqlite_query.py
+├── day-03/
+│   ├── README.md
+│   ├── run_day3_pipeline.sh
+│   └── validate_batch.py
+├── day-04/
+│   ├── README.md
+│   ├── gcs_day4_commands.sh
+│   └── rsync_softdelete_commands.sh
+└── day-05/
+    ├── README.md
+    └── batch_bucket_audit.sh
+```
+
 ## 🌐 How `gcp-21days` Connects to Future Custom Domains & Apps
 
 | What You Are Learning in gcp-21days | How It Powers Your Custom Domain Later                                                                                                            |
@@ -57,5 +82,4 @@
 |                                          | Day 20                    | End-to-End Dry Run                     | Execute the full workflow from raw input <br>to final output from scratch.                                  |
 | Phase 5: Capstone & Review               | Day 21                    | Capstone Summary & Resource Cleanup    | Finalize project notes, verify no unintended <br>running instances remain, and plan next steps.             |
 
-
-
+Formatted and reviewed with assistance from Gemini.
