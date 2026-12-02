@@ -54,7 +54,7 @@ gcp-21days/
 
 | What You Are Learning in `gcp-21days` | How It Powers Your Custom Domain Later |
 | :------------------------------------ | :------------------------------------- |
-| **Cloud Storage Buckets** | Hosts static HTML/JS tools and simulation pages directly from a bucket (`c.storage.googleapis.com`) or behind a Load Balancer with automatic HTTPS. |
+| **Cloud Storage Buckets** | Hosts static HTML/JS tools and simulation pages directly from a bucket (`<bucket-name>.storage.googleapis.com`) or behind a Load Balancer with automatic HTTPS. |
 | **Cloud Run / Compute** | Runs Python backends or interactive apps and maps directly to a custom subdomain (e.g., `app.yourdomain.com`). |
 | **IAM & Service Accounts** | Keeps your buckets and scripts secure with least-privilege access and keyless authentication before anything goes public. |
 | **Cloud Shell & `gcloud` CLI** | Lets you deploy updates and manage domain mappings cleanly from the terminal without clicking through dozens of menus. |
