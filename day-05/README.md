@@ -70,4 +70,8 @@ chmod +x ~/gcp-21days/day-05/batch_bucket_audit.sh
 
 * **Audit Before Automating:** Confirming IAM permissions and checking for stray local credentials keeps automation scripts safe before scaling up to batch uploads or BigQuery loads.
 
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
 Formatted and reviewed with assistance from Gemini.

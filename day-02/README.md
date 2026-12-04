@@ -50,4 +50,8 @@ python3 build_html_summary.py
 
 * Keep Scripts & Outputs Traceable: Pairing query scripts with summary generators establishes a clear path from local data to cloud storage.
 
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
 Formatted and reviewed with assistance from Gemini.

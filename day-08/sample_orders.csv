@@ -1,0 +1,9 @@
+order_id,product,region,amount_inr,status
+1001,Notebook,East,250,completed
+1002,Pen Set,South,180,completed
+1003,Desk Lamp,East,1250,pending
+1004,Notebook,West,250,cancelled
+1005,USB Hub,South,890,completed
+1006,Desk Lamp,North,1250,completed
+1007,Pen Set,East,180,pending
+1008,USB Hub,West,890,completed

@@ -81,3 +81,9 @@ https://storage.googleapis.com/<YOUR_UNIQUE_BUCKET_NAME>/index.html
 * **Zero-wait deployment:** Uploading via `gcloud storage cp` makes static files live immediately with no server setup.
 * **Console + CLI parity:** Everything created in Cloud Shell appears immediately under **Cloud Storage → Buckets** in the GCP Console.
 * **Keep it simple:** Text-first Markdown notes without heavy screenshots stay fast to write, easy to search, and effortless to reuse.
+
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
+Formatted and reviewed with assistance from Gemini.

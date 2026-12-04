@@ -1,9 +1,8 @@
 # Day 07: IAM Least-Privilege & Service Account Impersonation
 
-![GCP](https://img.shields.io/badge/Google_Cloud-IAM-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-set_-euo_pipefail-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![Security](https://img.shields.io/badge/Security-Least_Privilege-orange?style=flat-square)
-![Status](https://img.shields.io/badge/Sprint-Day_07%2F21-success?style=flat-square)
+![Sprint Day](https://img.shields.io/badge/Sprint-Day_08_%2F_21-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![GCP](https://img.shields.io/badge/Google_Cloud-Cloud_Storage-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-CSV_Pipelines-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 ## Objective
@@ -58,3 +57,5 @@ day07-iam-least-privilege/
 ## License
 
 Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
+Formatted and reviewed with assistance from Gemini.

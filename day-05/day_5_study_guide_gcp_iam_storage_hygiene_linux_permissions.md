@@ -1,4 +1,7 @@
-# Day 5 Study Guide: GCP IAM, Storage Hygiene & Linux Permissions
+# Day 5 Study Guide: GCP IAM, Storage Hygiene & Linux 
+
+
+Permissions
 
 **Sprint:** `gcp-21days` — Day 5  
 **Subject:** Cloud Security & System Administration  

@@ -117,3 +117,9 @@ Try answering these 3 quick questions before peeking at the solutions:
 * **Zero Keys on Disk = Zero Key Leaks:** Always prefer short-lived impersonation (locally) or attached service accounts (on Cloud Run / Compute Engine) over downloaded JSON key files.
 * **Scope IAM to the Narrowest Resource:** Always attach roles to the specific bucket, dataset, or service—not the entire project.
 * **Test Both "Allow" and "Deny":** Confirming that unauthorized writes fail with `PERMISSION_DENIED` is the true proof that least privilege is working.
+
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
+Formatted and reviewed with assistance from Gemini.

@@ -96,3 +96,9 @@ This repository is licensed under the **[MIT License](LICENSE)** — it is compl
 * **Feel Free to Reuse & Adapt:** Anyone is welcome to copy, run, customize, and build upon the scripts and lab logs in this repository.
 * **Simple Attribution:** Just retain the original copyright notice and [MIT License](LICENSE) file when redistributing substantial portions of the code.
 * **Standard Disclaimer:** All scripts are provided *"as is"*, without warranty of any kind—always review IAM and cloud commands in a sandbox project before running them in production.
+
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
+Formatted and reviewed with assistance from Gemini.

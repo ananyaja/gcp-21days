@@ -65,3 +65,9 @@ python3 day3/validate_batch.py \
 ## 💡 Key Takeaways
 - **Validate Before Running Pipelines:** Checking batch data with a validation script catches bad inputs before pipeline steps run.
 - **Automate Repeatable Steps:** Wrapping multi-step CLI/script runs into a shell script saves time and reduces manual typos.
+
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
+Formatted and reviewed with assistance from Gemini.

@@ -84,4 +84,8 @@ gcloud storage restore gs://<username>-<project_id>-python/script.py#<GENERATION
 
 * **Soft Delete is a safety net, not a backup strategy:** It protects against short-term accidental deletions within the retention window (default 7 days).
 
+## License
+
+Copyright (c) 2026 Ananyaja Debadipta — Released under the [MIT License](./LICENSE). 
+
 Formatted and reviewed with assistance from Gemini.
